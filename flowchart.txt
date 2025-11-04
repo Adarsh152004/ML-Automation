@@ -1,0 +1,155 @@
+┌────────────────────────┐
+             │      START APP         │
+             └────────────┬───────────┘
+                          │
+                          ▼
+             ┌────────────────────────┐
+             │  UPLOAD CSV DATASET     │
+             │ (.csv or .xlsx format)  │
+             └────────────┬───────────┘
+                          │
+                          ▼
+             ┌────────────────────────┐
+             │ DATA LOADED SUCCESSFULLY│
+             │  → Show Preview (Head)  │
+             └────────────┬───────────┘
+                          │
+                          ▼
+             ┌────────────────────────┐
+             │ SELECT / AUTO-DETECT    │
+             │ TARGET COLUMN           │
+             │ (or skip for clustering)│
+             └────────────┬───────────┘
+                          │
+                          ▼
+     ┌──────────────────────────────────────────┐
+     │ AUTO-DETECTION LOGIC                     │
+     │ if numeric target → REGRESSION           │
+     │ if categorical target → CLASSIFICATION   │
+     │ if no target → CLUSTERING (Unsupervised) │
+     └──────────────────┬───────────────────────┘
+                        │
+         ┌──────────────┼───────────────┐
+         │                              │
+         ▼                              ▼
+ ┌────────────────────┐        ┌────────────────────┐
+ │ SUPERVISED (Class/Reg)│     │ UNSUPERVISED (Clustering)│
+ └──────────┬───────────┘        └──────────┬────────────┘
+            │                               │
+            ▼                               ▼
+  ┌──────────────────────────────┐   ┌──────────────────────────┐
+  │ DATA PREPROCESSING OPTIONS    │   │  FEATURE SCALING         │
+  │ - Handle missing values       │   │  PCA dimensionality      │
+  │ - Encode categorical features │   │  Auto-optimal K (elbow)  │
+  │ - Remove outliers             │   │  KMeans / DBSCAN / GMM   │
+  └────────────┬─────────────────┘   └────────────┬─────────────┘
+               │                                  │
+               ▼                                  ▼
+  ┌──────────────────────────────┐     ┌────────────────────────────┐
+  │ EXPLORATORY DATA ANALYSIS    │     │ CLUSTER VISUALIZATION      │
+  │ [Dropdown: Data Viz Options] │     │ [Dropdown: Cluster Viz]    │
+  │ - Correlation Heatmap        │     │ - 2D PCA Scatter           │
+  │ - Pairplot                   │     │ - Silhouette Plot          │
+  │ - Missing Values             │     │ - Centroid Heatmap         │
+  │ - Feature Distributions      │     │ - Elbow Curve              │
+  └────────────┬─────────────────┘     └────────────┬──────────────┘
+               │                                  │
+               ▼                                  ▼
+  ┌──────────────────────────────┐     ┌────────────────────────────┐
+  │ MODEL TRAINING (PyCaret)     │     │ CLUSTER REPORT SUMMARY     │
+  │ [Dropdown: Choose Model Type]│     │ - Cluster count, size, etc.│
+  │ Auto train multiple models   │     │ - Save cluster assignment  │
+  │ Compare accuracy / metrics   │     └────────────┬──────────────┘
+  └────────────┬─────────────────┘                  │
+               │                                  ▼
+               ▼                       ┌────────────────────────────┐
+  ┌──────────────────────────────┐     │ OPTIONAL PREDICTION INPUT  │
+  │ MODEL VISUALIZATIONS         │     │ - User manually enters     │
+  │ [Dropdown: Model Viz Options]│     │   new record features      │
+  │ - Confusion Matrix           │     │ - Get predicted cluster    │
+  │ - ROC Curve / PR Curve       │     └────────────┬──────────────┘
+  │ - Residuals Plot             │                 │
+  │ - Feature Importance         │                 ▼
+  └────────────┬─────────────────┘     ┌────────────────────────────┐
+               │                       │  EXPORT OPTIONS             │
+               ▼                       │  - Download Trained Model   │
+  ┌──────────────────────────────┐     │  - Export CSV with clusters │
+  │ PREDICTION / DEPLOYMENT      │     │  - Export EDA Report (HTML)│
+  │ - Upload new data or input   │     └────────────┬──────────────┘
+  │ - See predicted results      │                 │
+  └────────────┬─────────────────┘                 ▼
+               │                       ┌────────────────────────────┐
+               ▼                       │       END / RESET APP      │
+         ┌────────────────────────────┐└────────────────────────────┘
+         │     SHOW SUMMARY REPORT     │
+         │  Accuracy, Best Model, Viz  │
+         └────────────────────────────┘
+
+
+🧩 Flow Breakdown by Component
+1️⃣ Upload & Setup
+
+Input: CSV or XLSX file.
+
+Preview first 5 rows.
+
+Allow optional target selection.
+
+Detect task type.
+
+2️⃣ Preprocessing
+
+Handle nulls, encode categorical features, scale data.
+
+Use PyCaret’s internal setup() for automation.
+
+3️⃣ Data Visualization Dropdown
+
+Correlation heatmap
+
+Feature distribution
+
+Missing values
+
+Boxplots for outliers
+
+Pairplots
+
+Target vs Feature plots
+
+4️⃣ Model Training
+
+If supervised → PyCaret compare_models()
+
+If unsupervised → run clustering (KMeans, DBSCAN, etc.)
+
+5️⃣ Model Visualization Dropdown
+
+Classification → Confusion matrix, ROC curve, Precision-Recall
+
+Regression → Residuals, Feature importance, Prediction error
+
+Clustering → PCA Scatter, Elbow plot, Silhouette plot
+
+6️⃣ Prediction
+
+User can manually input or upload new data.
+
+Model auto-predicts and shows table + charts.
+
+7️⃣ Export
+
+Download trained model (.pkl)
+
+Export report (via PyCaret’s save_model() or pandas profiling report)
+
+Export predicted dataset.
+
+🎨 Suggested Streamlit Page Flow (Multi-step UI)
+Step	Page Name	Core Functionality
+1	Upload & Setup	Upload data, detect task type, choose target
+3	Preprocess & Train	Auto or manual training via PyCaret
+4	Visualize Results	Model performance and insights
+5	Predict & Export	
+
+Input new data, see results, download model/report.
